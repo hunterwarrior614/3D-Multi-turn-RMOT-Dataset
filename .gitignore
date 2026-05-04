@@ -1,0 +1,59 @@
+# =========================
+# 1. 项目主目录或依赖排除
+# =========================
+# 不想通过当前仓库管理的 sam2 模块（若有需要，可通过 git submodule 管理）
+sam2/
+
+# =========================
+# 2. 生成的数据集与中间产出 (Data & Outputs)
+# =========================
+# 强烈建议不要通过 git 管理 output_XXX 生成目录。
+# 原因：这些是流水线生成的结构化 JSON、标注文本与图像裁剪掩膜，体积庞大且会被多次复写。
+# 这类数据可以直接通过执行流水线代码复现，加入 git 会导致仓库体积过度膨胀，影响拉取和合并。
+output_*/
+output_conversations_long/
+output_conversations_short/
+output_text_description/
+output_attribution/
+selected_masked_frames/
+
+# 忽略可能在本地提取的临时图像帧或JSON
+*.jsonl
+*.mp4
+*.avi
+
+# (可选) 若你有固定的 few-shot 配置文件需保留，可以用下面方式排除忽略
+# !few-shot*.json
+# !prompt*.md
+
+# =========================
+# 3. 敏感信息和本地环境配置
+# =========================
+# API keys 或本地环境变量配置
+.env
+.env.*
+
+# =========================
+# 4. 常规 Python 环境文件
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境目录
+venv/
+env/
+.venv/
+.conda/
+miniconda/
+
+# Jupyter Notebook 缓存
+.ipynb_checkpoints/
+
+# =========================
+# 5. 编辑器及系统缓存
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
